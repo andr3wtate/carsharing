@@ -1,0 +1,676 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="carsharing-physical" name="Таблицы и индексы">
+    <mxGraphModel dx="1099" dy="781" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1870" pageHeight="1164" background="#F4F7FB" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=40;fontColor=#14253A;fontStyle=1;" value="Каршеринг" vertex="1">
+          <mxGeometry height="56" width="600" x="48" y="29" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#4D6279;fontStyle=0;" value="Физическая схема PostgreSQL" vertex="1">
+          <mxGeometry height="29" width="635" x="49" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=right;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="&lt;b&gt;PK&lt;/b&gt; — первичный ключ &amp;nbsp;&amp;nbsp; &lt;b&gt;FK&lt;/b&gt; — внешний ключ &amp;nbsp;&amp;nbsp; &lt;b&gt;UQ&lt;/b&gt; — уникальное значение &amp;nbsp;&amp;nbsp; &lt;b&gt;NULL&lt;/b&gt; — поле может быть пустым" vertex="1">
+          <mxGeometry height="26" width="952" x="870" y="43" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-detail" parent="1" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=right;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="Остальные поля обязательны. Все id используют GENERATED ALWAYS AS IDENTITY." vertex="1">
+          <mxGeometry height="26" width="952" x="870" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="heading-rule" parent="1" style="fillColor=#C8D5E3;strokeColor=none;connectable=0;" value="" vertex="1">
+          <mxGeometry height="1" width="1774" x="48" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="users-bookings" edge="1" parent="1" source="users" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#57728D;strokeWidth=1.6;exitX=1;exitY=0.38675213675213677;exitPerimeter=0;entryX=0;entryY=0.22589792060491493;entryPerimeter=0;" target="bookings">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="616" y="236.5" />
+              <mxPoint x="616" y="265.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="users-bookings-source" connectable="0" parent="users-bookings" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontStyle=1;fontColor=#14253A;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.78" y="-10" as="geometry" />
+        </mxCell>
+        <mxCell id="users-bookings-target" connectable="0" parent="users-bookings" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontStyle=1;fontColor=#14253A;" value="0..N" vertex="1">
+          <mxGeometry relative="1" x="0.78" y="-10" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-bookings" edge="1" parent="1" source="cars" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#57728D;strokeWidth=1.6;exitX=1;exitY=0.2308673469387755;exitPerimeter=0;entryX=0;entryY=0.28071833648393196;entryPerimeter=0;" target="bookings">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="620" y="524.5" />
+              <mxPoint x="620" y="294.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cars-bookings-source" connectable="0" parent="cars-bookings" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontStyle=1;fontColor=#14253A;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.78" y="-10" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-bookings-target" connectable="0" parent="cars-bookings" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontStyle=1;fontColor=#14253A;" value="0..N" vertex="1">
+          <mxGeometry relative="1" x="0.78" y="-10" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-trips" edge="1" parent="1" source="bookings" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#57728D;strokeWidth=1.6;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" target="trips">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-trips-source" connectable="0" parent="bookings-trips" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontStyle=1;fontColor=#14253A;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.78" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-trips-target" connectable="0" parent="bookings-trips" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontStyle=1;fontColor=#14253A;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="0.78" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-trips-field" connectable="0" parent="bookings-trips" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontStyle=1;fontColor=#14253A;" value="booking_id" vertex="1">
+          <mxGeometry relative="1" y="-48" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-photos" edge="1" parent="1" source="bookings" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#57728D;strokeWidth=1.6;exitX=1;exitY=0.17107750472589792;exitPerimeter=0;entryX=0;entryY=0.43933823529411764;entryPerimeter=0;" target="photos">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1248" y="236.5" />
+              <mxPoint x="1248" y="438.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bookings-photos-source" connectable="0" parent="bookings-photos" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontStyle=1;fontColor=#14253A;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="-0.78" y="-10" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-photos-target" connectable="0" parent="bookings-photos" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontStyle=1;fontColor=#14253A;" value="0..N" vertex="1">
+          <mxGeometry relative="1" x="0.78" y="-10" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-photos" edge="1" parent="1" source="trips" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#57728D;strokeWidth=1.6;exitX=1;exitY=0.2513888888888889;exitPerimeter=0;entryX=0;entryY=0.5459558823529411;entryPerimeter=0;" target="photos">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1248" y="843.5" />
+              <mxPoint x="1248" y="467.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="trips-photos-source" connectable="0" parent="trips-photos" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontStyle=1;fontColor=#14253A;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="-0.78" y="-10" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-photos-target" connectable="0" parent="trips-photos" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontStyle=1;fontColor=#14253A;" value="0..N" vertex="1">
+          <mxGeometry relative="1" x="0.78" y="-10" as="geometry" />
+        </mxCell>
+        <mxCell id="users" parent="1" style="swimlane;html=1;horizontal=1;rounded=0;collapsible=0;recursiveResize=0;startSize=48;fillColor=#234465;swimlaneFillColor=#FFFFFF;strokeColor=#C8D5E3;swimlaneLine=0;" value="" vertex="1">
+          <mxGeometry height="234" width="506" x="48" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="users-name" parent="users" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontColor=#FFFFFF;fontStyle=1;" value="users" vertex="1">
+          <mxGeometry height="48" width="210" x="14" as="geometry" />
+        </mxCell>
+        <mxCell id="users-caption" parent="users" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=right;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#E3EEF8;fontStyle=0;" value="Пользователи" vertex="1">
+          <mxGeometry height="48" width="242" x="250" as="geometry" />
+        </mxCell>
+        <mxCell id="users-columns" parent="users" style="fillColor=#EDF3F9;strokeColor=none;connectable=0;" value="" vertex="1">
+          <mxGeometry height="28" width="504" x="1" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="users-column-field" parent="users" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#4D6279;fontStyle=1;" value="Поле" vertex="1">
+          <mxGeometry height="28" width="127" x="14" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="users-column-type" parent="users" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#4D6279;fontStyle=1;" value="Тип PostgreSQL" vertex="1">
+          <mxGeometry height="28" width="102" x="144" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="users-column-key" parent="users" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#4D6279;fontStyle=1;" value="Ключ / NULL" vertex="1">
+          <mxGeometry height="28" width="68" x="247" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="users-column-meaning" parent="users" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#4D6279;fontStyle=1;" value="Что хранит" vertex="1">
+          <mxGeometry height="28" width="164" x="328" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="users-id-field" parent="users" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=1;" value="id" vertex="1">
+          <mxGeometry height="29" width="130" x="14" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="users-id-type" parent="users" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="bigint" vertex="1">
+          <mxGeometry height="29" width="102" x="144" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="users-id-keys" parent="users" style="rounded=1;absoluteArcSize=1;arcSize=7;strokeColor=none;html=1;fillColor=#E4EDF7;fontColor=#254B70;fontStyle=1;fontFamily=Arial;fontSize=10;spacing=0;align=center;verticalAlign=middle;connectable=0;resizable=0;" value="PK" vertex="1">
+          <mxGeometry height="18" width="68" x="247" y="81.5" as="geometry" />
+        </mxCell>
+        <mxCell id="users-name-stripe" parent="users" style="fillColor=#F7F9FC;strokeColor=none;connectable=0;" value="" vertex="1">
+          <mxGeometry height="29" width="504" x="1" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="users-name-field" parent="users" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="name" vertex="1">
+          <mxGeometry height="29" width="130" x="14" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="users-name-type" parent="users" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="varchar(50)" vertex="1">
+          <mxGeometry height="29" width="102" x="144" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="users-name-meaning" parent="users" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="Имя в профиле" vertex="1">
+          <mxGeometry height="29" width="166" x="328" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="users-email-field" parent="users" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="email" vertex="1">
+          <mxGeometry height="42" width="130" x="14" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="users-email-type" parent="users" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="text" vertex="1">
+          <mxGeometry height="42" width="102" x="144" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="users-email-keys" parent="users" style="rounded=1;absoluteArcSize=1;arcSize=7;strokeColor=none;html=1;fillColor=#E4EDF7;fontColor=#254B70;fontStyle=1;fontFamily=Arial;fontSize=10;spacing=0;align=center;verticalAlign=middle;connectable=0;resizable=0;" value="UQ" vertex="1">
+          <mxGeometry height="18" width="68" x="247" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="users-email-meaning" parent="users" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="Адрес для входа&lt;br&gt;Хранится в едином формате" vertex="1">
+          <mxGeometry height="42" width="166" x="328" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="users-password_hash-stripe" parent="users" style="fillColor=#F7F9FC;strokeColor=none;connectable=0;" value="" vertex="1">
+          <mxGeometry height="29" width="504" x="1" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="users-password_hash-field" parent="users" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="password_hash" vertex="1">
+          <mxGeometry height="29" width="130" x="14" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="users-password_hash-type" parent="users" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="text" vertex="1">
+          <mxGeometry height="29" width="102" x="144" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="users-password_hash-meaning" parent="users" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="Хеш пароля" vertex="1">
+          <mxGeometry height="29" width="166" x="328" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="users-created_at-field" parent="users" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="created_at" vertex="1">
+          <mxGeometry height="29" width="130" x="14" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="users-created_at-type" parent="users" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="timestamptz" vertex="1">
+          <mxGeometry height="29" width="102" x="144" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="users-created_at-meaning" parent="users" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="Время регистрации" vertex="1">
+          <mxGeometry height="29" width="166" x="328" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="cars" parent="1" style="swimlane;html=1;horizontal=1;rounded=0;collapsible=0;recursiveResize=0;startSize=48;fillColor=#234465;swimlaneFillColor=#FFFFFF;strokeColor=#C8D5E3;swimlaneLine=0;" value="" vertex="1">
+          <mxGeometry height="392" width="506" x="48" y="434" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-name" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontColor=#FFFFFF;fontStyle=1;" value="cars" vertex="1">
+          <mxGeometry height="48" width="210" x="14" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-caption" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=right;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#E3EEF8;fontStyle=0;" value="Автомобили" vertex="1">
+          <mxGeometry height="48" width="242" x="250" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-columns" parent="cars" style="fillColor=#EDF3F9;strokeColor=none;connectable=0;" value="" vertex="1">
+          <mxGeometry height="28" width="504" x="1" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-column-field" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#4D6279;fontStyle=1;" value="Поле" vertex="1">
+          <mxGeometry height="28" width="127" x="14" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-column-type" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#4D6279;fontStyle=1;" value="Тип PostgreSQL" vertex="1">
+          <mxGeometry height="28" width="102" x="144" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-column-key" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#4D6279;fontStyle=1;" value="Ключ / NULL" vertex="1">
+          <mxGeometry height="28" width="68" x="247" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-column-meaning" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#4D6279;fontStyle=1;" value="Что хранит" vertex="1">
+          <mxGeometry height="28" width="164" x="328" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-id-field" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=1;" value="id" vertex="1">
+          <mxGeometry height="29" width="130" x="14" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-id-type" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="bigint" vertex="1">
+          <mxGeometry height="29" width="102" x="144" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-id-keys" parent="cars" style="rounded=1;absoluteArcSize=1;arcSize=7;strokeColor=none;html=1;fillColor=#E4EDF7;fontColor=#254B70;fontStyle=1;fontFamily=Arial;fontSize=10;spacing=0;align=center;verticalAlign=middle;connectable=0;resizable=0;" value="PK" vertex="1">
+          <mxGeometry height="18" width="68" x="247" y="81.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-brand-stripe" parent="cars" style="fillColor=#F7F9FC;strokeColor=none;connectable=0;" value="" vertex="1">
+          <mxGeometry height="29" width="504" x="1" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-brand-field" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="brand" vertex="1">
+          <mxGeometry height="29" width="130" x="14" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-brand-type" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="text" vertex="1">
+          <mxGeometry height="29" width="102" x="144" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-model-field" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="model" vertex="1">
+          <mxGeometry height="29" width="130" x="14" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-model-type" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="text" vertex="1">
+          <mxGeometry height="29" width="102" x="144" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-car_number-stripe" parent="cars" style="fillColor=#F7F9FC;strokeColor=none;connectable=0;" value="" vertex="1">
+          <mxGeometry height="29" width="504" x="1" y="163" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-car_number-field" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="car_number" vertex="1">
+          <mxGeometry height="29" width="130" x="14" y="163" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-car_number-type" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="text" vertex="1">
+          <mxGeometry height="29" width="102" x="144" y="163" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-car_number-keys" parent="cars" style="rounded=1;absoluteArcSize=1;arcSize=7;strokeColor=none;html=1;fillColor=#E4EDF7;fontColor=#254B70;fontStyle=1;fontFamily=Arial;fontSize=10;spacing=0;align=center;verticalAlign=middle;connectable=0;resizable=0;" value="UQ" vertex="1">
+          <mxGeometry height="18" width="68" x="247" y="168.5" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-car_number-meaning" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="Государственный номер" vertex="1">
+          <mxGeometry height="29" width="166" x="328" y="163" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-fuel_level-field" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="fuel_level" vertex="1">
+          <mxGeometry height="29" width="130" x="14" y="192" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-fuel_level-type" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="smallint" vertex="1">
+          <mxGeometry height="29" width="102" x="144" y="192" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-fuel_level-meaning" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="Остаток топлива, 0–100%" vertex="1">
+          <mxGeometry height="29" width="166" x="328" y="192" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-latitude-stripe" parent="cars" style="fillColor=#F7F9FC;strokeColor=none;connectable=0;" value="" vertex="1">
+          <mxGeometry height="29" width="504" x="1" y="221" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-latitude-field" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="latitude" vertex="1">
+          <mxGeometry height="29" width="130" x="14" y="221" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-latitude-type" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="numeric(9,6)" vertex="1">
+          <mxGeometry height="29" width="102" x="144" y="221" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-latitude-meaning" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="Текущая широта, ±90°" vertex="1">
+          <mxGeometry height="29" width="166" x="328" y="221" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-longitude-field" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="longitude" vertex="1">
+          <mxGeometry height="29" width="130" x="14" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-longitude-type" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="numeric(9,6)" vertex="1">
+          <mxGeometry height="29" width="102" x="144" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-longitude-meaning" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="Текущая долгота, ±180°" vertex="1">
+          <mxGeometry height="29" width="166" x="328" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-price_per_minute-stripe" parent="cars" style="fillColor=#F7F9FC;strokeColor=none;connectable=0;" value="" vertex="1">
+          <mxGeometry height="42" width="504" x="1" y="279" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-price_per_minute-field" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="price_per_minute" vertex="1">
+          <mxGeometry height="42" width="130" x="14" y="279" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-price_per_minute-type" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="numeric(10,2)" vertex="1">
+          <mxGeometry height="42" width="102" x="144" y="279" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-price_per_minute-meaning" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="Действующий тариф,&lt;br&gt;руб./мин" vertex="1">
+          <mxGeometry height="42" width="166" x="328" y="279" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-is_serviceable-field" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="is_serviceable" vertex="1">
+          <mxGeometry height="42" width="130" x="14" y="321" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-is_serviceable-type" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="boolean" vertex="1">
+          <mxGeometry height="42" width="102" x="144" y="321" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-is_serviceable-meaning" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="Допущен к бронированию&lt;br&gt;по техническому состоянию" vertex="1">
+          <mxGeometry height="42" width="166" x="328" y="321" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-is_locked-stripe" parent="cars" style="fillColor=#F7F9FC;strokeColor=none;connectable=0;" value="" vertex="1">
+          <mxGeometry height="29" width="504" x="1" y="363" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-is_locked-field" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="is_locked" vertex="1">
+          <mxGeometry height="29" width="130" x="14" y="363" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-is_locked-type" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="boolean" vertex="1">
+          <mxGeometry height="29" width="102" x="144" y="363" as="geometry" />
+        </mxCell>
+        <mxCell id="cars-is_locked-meaning" parent="cars" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="Заперт, если true" vertex="1">
+          <mxGeometry height="29" width="166" x="328" y="363" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings" parent="1" style="swimlane;html=1;horizontal=1;rounded=0;collapsible=0;recursiveResize=0;startSize=48;fillColor=#234465;swimlaneFillColor=#FFFFFF;strokeColor=#C8D5E3;swimlaneLine=0;" value="" vertex="1">
+          <mxGeometry height="529" width="506" x="682" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-name" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontColor=#FFFFFF;fontStyle=1;" value="bookings" vertex="1">
+          <mxGeometry height="48" width="210" x="14" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-caption" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=right;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#E3EEF8;fontStyle=0;" value="Бронирования" vertex="1">
+          <mxGeometry height="48" width="242" x="250" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-columns" parent="bookings" style="fillColor=#EDF3F9;strokeColor=none;connectable=0;" value="" vertex="1">
+          <mxGeometry height="28" width="504" x="1" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-column-field" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#4D6279;fontStyle=1;" value="Поле" vertex="1">
+          <mxGeometry height="28" width="127" x="14" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-column-type" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#4D6279;fontStyle=1;" value="Тип PostgreSQL" vertex="1">
+          <mxGeometry height="28" width="102" x="144" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-column-key" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#4D6279;fontStyle=1;" value="Ключ / NULL" vertex="1">
+          <mxGeometry height="28" width="68" x="247" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-column-meaning" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#4D6279;fontStyle=1;" value="Что хранит" vertex="1">
+          <mxGeometry height="28" width="164" x="328" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-id-field" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=1;" value="id" vertex="1">
+          <mxGeometry height="29" width="130" x="14" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-id-type" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="bigint" vertex="1">
+          <mxGeometry height="29" width="102" x="144" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-id-keys" parent="bookings" style="rounded=1;absoluteArcSize=1;arcSize=7;strokeColor=none;html=1;fillColor=#E4EDF7;fontColor=#254B70;fontStyle=1;fontFamily=Arial;fontSize=10;spacing=0;align=center;verticalAlign=middle;connectable=0;resizable=0;" value="PK" vertex="1">
+          <mxGeometry height="18" width="68" x="247" y="81.5" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-user_id-stripe" parent="bookings" style="fillColor=#F7F9FC;strokeColor=none;connectable=0;" value="" vertex="1">
+          <mxGeometry height="29" width="504" x="1" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-user_id-field" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="user_id" vertex="1">
+          <mxGeometry height="29" width="130" x="14" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-user_id-type" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="bigint" vertex="1">
+          <mxGeometry height="29" width="102" x="144" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-user_id-keys" parent="bookings" style="rounded=1;absoluteArcSize=1;arcSize=7;strokeColor=none;html=1;fillColor=#E4EDF7;fontColor=#254B70;fontStyle=1;fontFamily=Arial;fontSize=10;spacing=0;align=center;verticalAlign=middle;connectable=0;resizable=0;" value="FK" vertex="1">
+          <mxGeometry height="18" width="68" x="247" y="110.5" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-user_id-meaning" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="Кто забронировал" vertex="1">
+          <mxGeometry height="29" width="166" x="328" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-car_id-field" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="car_id" vertex="1">
+          <mxGeometry height="29" width="130" x="14" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-car_id-type" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="bigint" vertex="1">
+          <mxGeometry height="29" width="102" x="144" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-car_id-keys" parent="bookings" style="rounded=1;absoluteArcSize=1;arcSize=7;strokeColor=none;html=1;fillColor=#E4EDF7;fontColor=#254B70;fontStyle=1;fontFamily=Arial;fontSize=10;spacing=0;align=center;verticalAlign=middle;connectable=0;resizable=0;" value="FK" vertex="1">
+          <mxGeometry height="18" width="68" x="247" y="139.5" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-car_id-meaning" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="Какую машину выбрали" vertex="1">
+          <mxGeometry height="29" width="166" x="328" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-created_at-stripe" parent="bookings" style="fillColor=#F7F9FC;strokeColor=none;connectable=0;" value="" vertex="1">
+          <mxGeometry height="29" width="504" x="1" y="163" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-created_at-field" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="created_at" vertex="1">
+          <mxGeometry height="29" width="130" x="14" y="163" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-created_at-type" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="timestamptz" vertex="1">
+          <mxGeometry height="29" width="102" x="144" y="163" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-created_at-meaning" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="Время создания брони" vertex="1">
+          <mxGeometry height="29" width="166" x="328" y="163" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-expires_at-field" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="expires_at" vertex="1">
+          <mxGeometry height="35" width="130" x="14" y="192" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-expires_at-type" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="timestamptz" vertex="1">
+          <mxGeometry height="35" width="102" x="144" y="192" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-expires_at-meaning" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="Крайний срок начала аренды" vertex="1">
+          <mxGeometry height="35" width="166" x="328" y="192" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-status-stripe" parent="bookings" style="fillColor=#F7F9FC;strokeColor=none;connectable=0;" value="" vertex="1">
+          <mxGeometry height="82" width="504" x="1" y="227" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-status-field" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="status" vertex="1">
+          <mxGeometry height="82" width="130" x="14" y="227" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-status-type" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="text" vertex="1">
+          <mxGeometry height="82" width="102" x="144" y="227" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-status-meaning" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="&lt;b&gt;ACTIVE&lt;/b&gt; — действует&lt;br&gt;&lt;b&gt;CANCELLED&lt;/b&gt; — отменена&lt;br&gt;&lt;b&gt;EXPIRED&lt;/b&gt; — срок истёк&lt;br&gt;&lt;b&gt;COMPLETED&lt;/b&gt; — аренда началась" vertex="1">
+          <mxGeometry height="82" width="166" x="328" y="227" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-indexes-band" parent="bookings" style="fillColor=#DFEFEE;strokeColor=none;connectable=0;" value="" vertex="1">
+          <mxGeometry height="30" width="504" x="1" y="309" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-indexes-title" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#215B62;fontStyle=1;" value="Дополнительные индексы" vertex="1">
+          <mxGeometry height="30" width="280" x="14" y="309" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings-indexes-method" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=right;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#215B62;fontStyle=0;" value="B-tree" vertex="1">
+          <mxGeometry height="30" width="72" x="420" y="309" as="geometry" />
+        </mxCell>
+        <mxCell id="idx_bookings_user_id-name" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;fontColor=#14253A;fontStyle=0;" value="idx_bookings_user_id" vertex="1">
+          <mxGeometry height="38" width="225" x="14" y="339" as="geometry" />
+        </mxCell>
+        <mxCell id="idx_bookings_user_id-key" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="&lt;b&gt;(user_id)&lt;/b&gt; · брони и поездки пользователя" vertex="1">
+          <mxGeometry height="38" width="249" x="244" y="339" as="geometry" />
+        </mxCell>
+        <mxCell id="idx_bookings_car_id-stripe" parent="bookings" style="fillColor=#F7F9FC;strokeColor=none;connectable=0;" value="" vertex="1">
+          <mxGeometry height="38" width="504" x="1" y="377" as="geometry" />
+        </mxCell>
+        <mxCell id="idx_bookings_car_id-name" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;fontColor=#14253A;fontStyle=0;" value="idx_bookings_car_id" vertex="1">
+          <mxGeometry height="38" width="225" x="14" y="377" as="geometry" />
+        </mxCell>
+        <mxCell id="idx_bookings_car_id-key" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="&lt;b&gt;(car_id)&lt;/b&gt; · проверка занятости машины" vertex="1">
+          <mxGeometry height="38" width="249" x="244" y="377" as="geometry" />
+        </mxCell>
+        <mxCell id="idx_bookings_active_expires_at-name" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;fontColor=#14253A;fontStyle=0;" value="idx_bookings_active_expires_at" vertex="1">
+          <mxGeometry height="38" width="225" x="14" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="idx_bookings_active_expires_at-key" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="&lt;b&gt;(expires_at)&lt;/b&gt; · поиск просроченных броней&lt;br&gt;WHERE status = 'ACTIVE'" vertex="1">
+          <mxGeometry height="38" width="249" x="244" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="uq_bookings_active_user-stripe" parent="bookings" style="fillColor=#EDF6F5;strokeColor=none;connectable=0;" value="" vertex="1">
+          <mxGeometry height="38" width="504" x="1" y="453" as="geometry" />
+        </mxCell>
+        <mxCell id="uq_bookings_active_user-name" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;fontColor=#14253A;fontStyle=0;" value="uq_bookings_active_user" vertex="1">
+          <mxGeometry height="38" width="225" x="14" y="453" as="geometry" />
+        </mxCell>
+        <mxCell id="uq_bookings_active_user-key" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#215B62;fontStyle=0;" value="&lt;b&gt;UNIQUE (user_id)&lt;/b&gt;&lt;br&gt;WHERE status = 'ACTIVE'" vertex="1">
+          <mxGeometry height="38" width="249" x="244" y="453" as="geometry" />
+        </mxCell>
+        <mxCell id="uq_bookings_active_car-stripe" parent="bookings" style="fillColor=#EDF6F5;strokeColor=none;connectable=0;" value="" vertex="1">
+          <mxGeometry height="38" width="504" x="1" y="491" as="geometry" />
+        </mxCell>
+        <mxCell id="uq_bookings_active_car-name" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=12;fontColor=#14253A;fontStyle=0;" value="uq_bookings_active_car" vertex="1">
+          <mxGeometry height="38" width="225" x="14" y="491" as="geometry" />
+        </mxCell>
+        <mxCell id="uq_bookings_active_car-key" parent="bookings" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#215B62;fontStyle=0;" value="&lt;b&gt;UNIQUE (car_id)&lt;/b&gt;&lt;br&gt;WHERE status = 'ACTIVE'" vertex="1">
+          <mxGeometry height="38" width="249" x="244" y="491" as="geometry" />
+        </mxCell>
+        <mxCell id="trips" parent="1" style="swimlane;html=1;horizontal=1;rounded=0;collapsible=0;recursiveResize=0;startSize=48;fillColor=#234465;swimlaneFillColor=#FFFFFF;strokeColor=#C8D5E3;swimlaneLine=0;" value="" vertex="1">
+          <mxGeometry height="360" width="506" x="682" y="753" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-name" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontColor=#FFFFFF;fontStyle=1;" value="trips" vertex="1">
+          <mxGeometry height="48" width="210" x="14" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-caption" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=right;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#E3EEF8;fontStyle=0;" value="Поездки" vertex="1">
+          <mxGeometry height="48" width="242" x="250" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-columns" parent="trips" style="fillColor=#EDF3F9;strokeColor=none;connectable=0;" value="" vertex="1">
+          <mxGeometry height="28" width="504" x="1" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-column-field" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#4D6279;fontStyle=1;" value="Поле" vertex="1">
+          <mxGeometry height="28" width="127" x="14" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-column-type" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#4D6279;fontStyle=1;" value="Тип PostgreSQL" vertex="1">
+          <mxGeometry height="28" width="102" x="144" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-column-key" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#4D6279;fontStyle=1;" value="Ключ / NULL" vertex="1">
+          <mxGeometry height="28" width="68" x="247" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-column-meaning" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#4D6279;fontStyle=1;" value="Что хранит" vertex="1">
+          <mxGeometry height="28" width="164" x="328" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-id-field" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=1;" value="id" vertex="1">
+          <mxGeometry height="29" width="130" x="14" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-id-type" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="bigint" vertex="1">
+          <mxGeometry height="29" width="102" x="144" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-id-keys" parent="trips" style="rounded=1;absoluteArcSize=1;arcSize=7;strokeColor=none;html=1;fillColor=#E4EDF7;fontColor=#254B70;fontStyle=1;fontFamily=Arial;fontSize=10;spacing=0;align=center;verticalAlign=middle;connectable=0;resizable=0;" value="PK" vertex="1">
+          <mxGeometry height="18" width="68" x="247" y="81.5" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-booking_id-stripe" parent="trips" style="fillColor=#F7F9FC;strokeColor=none;connectable=0;" value="" vertex="1">
+          <mxGeometry height="42" width="504" x="1" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-booking_id-field" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="booking_id" vertex="1">
+          <mxGeometry height="42" width="130" x="14" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-booking_id-type" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="bigint" vertex="1">
+          <mxGeometry height="42" width="102" x="144" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-booking_id-keys" parent="trips" style="rounded=1;absoluteArcSize=1;arcSize=7;strokeColor=none;html=1;fillColor=#E4EDF7;fontColor=#254B70;fontStyle=1;fontFamily=Arial;fontSize=10;spacing=0;align=center;verticalAlign=middle;connectable=0;resizable=0;" value="FK · UQ" vertex="1">
+          <mxGeometry height="18" width="68" x="247" y="117" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-booking_id-meaning" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="Бронь, по которой&lt;br&gt;началась поездка" vertex="1">
+          <mxGeometry height="42" width="166" x="328" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-started_at-field" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="started_at" vertex="1">
+          <mxGeometry height="29" width="130" x="14" y="147" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-started_at-type" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="timestamptz" vertex="1">
+          <mxGeometry height="29" width="102" x="144" y="147" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-started_at-meaning" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="Начало начисления платы" vertex="1">
+          <mxGeometry height="29" width="166" x="328" y="147" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-price_per_minute-stripe" parent="trips" style="fillColor=#F7F9FC;strokeColor=none;connectable=0;" value="" vertex="1">
+          <mxGeometry height="42" width="504" x="1" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-price_per_minute-field" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="price_per_minute" vertex="1">
+          <mxGeometry height="42" width="130" x="14" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-price_per_minute-type" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="numeric(10,2)" vertex="1">
+          <mxGeometry height="42" width="102" x="144" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-price_per_minute-meaning" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="Тариф на момент старта,&lt;br&gt;руб./мин" vertex="1">
+          <mxGeometry height="42" width="166" x="328" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-finished_at-field" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="finished_at" vertex="1">
+          <mxGeometry height="29" width="130" x="14" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-finished_at-type" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="timestamptz" vertex="1">
+          <mxGeometry height="29" width="102" x="144" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-finished_at-keys" parent="trips" style="rounded=1;absoluteArcSize=1;arcSize=7;strokeColor=none;html=1;fillColor=#EDF1F6;fontColor=#254B70;fontStyle=1;fontFamily=Arial;fontSize=10;spacing=0;align=center;verticalAlign=middle;connectable=0;resizable=0;" value="NULL" vertex="1">
+          <mxGeometry height="18" width="68" x="247" y="223.5" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-finished_at-meaning" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="Время окончания аренды" vertex="1">
+          <mxGeometry height="29" width="166" x="328" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-total_cost-stripe" parent="trips" style="fillColor=#F7F9FC;strokeColor=none;connectable=0;" value="" vertex="1">
+          <mxGeometry height="29" width="504" x="1" y="247" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-total_cost-field" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="total_cost" vertex="1">
+          <mxGeometry height="29" width="130" x="14" y="247" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-total_cost-type" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="numeric(28,2)" vertex="1">
+          <mxGeometry height="29" width="102" x="144" y="247" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-total_cost-keys" parent="trips" style="rounded=1;absoluteArcSize=1;arcSize=7;strokeColor=none;html=1;fillColor=#EDF1F6;fontColor=#254B70;fontStyle=1;fontFamily=Arial;fontSize=10;spacing=0;align=center;verticalAlign=middle;connectable=0;resizable=0;" value="NULL" vertex="1">
+          <mxGeometry height="18" width="68" x="247" y="252.5" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-total_cost-meaning" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="Итоговая сумма в рублях" vertex="1">
+          <mxGeometry height="29" width="166" x="328" y="247" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-end_latitude-field" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="end_latitude" vertex="1">
+          <mxGeometry height="42" width="130" x="14" y="276" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-end_latitude-type" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="numeric(9,6)" vertex="1">
+          <mxGeometry height="42" width="102" x="144" y="276" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-end_latitude-keys" parent="trips" style="rounded=1;absoluteArcSize=1;arcSize=7;strokeColor=none;html=1;fillColor=#EDF1F6;fontColor=#254B70;fontStyle=1;fontFamily=Arial;fontSize=10;spacing=0;align=center;verticalAlign=middle;connectable=0;resizable=0;" value="NULL" vertex="1">
+          <mxGeometry height="18" width="68" x="247" y="288" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-end_latitude-meaning" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="Широта места завершения,&lt;br&gt;±90°" vertex="1">
+          <mxGeometry height="42" width="166" x="328" y="276" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-end_longitude-stripe" parent="trips" style="fillColor=#F7F9FC;strokeColor=none;connectable=0;" value="" vertex="1">
+          <mxGeometry height="42" width="504" x="1" y="318" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-end_longitude-field" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="end_longitude" vertex="1">
+          <mxGeometry height="42" width="130" x="14" y="318" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-end_longitude-type" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="numeric(9,6)" vertex="1">
+          <mxGeometry height="42" width="102" x="144" y="318" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-end_longitude-keys" parent="trips" style="rounded=1;absoluteArcSize=1;arcSize=7;strokeColor=none;html=1;fillColor=#EDF1F6;fontColor=#254B70;fontStyle=1;fontFamily=Arial;fontSize=10;spacing=0;align=center;verticalAlign=middle;connectable=0;resizable=0;" value="NULL" vertex="1">
+          <mxGeometry height="18" width="68" x="247" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="trips-end_longitude-meaning" parent="trips" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="Долгота места завершения,&lt;br&gt;±180°" vertex="1">
+          <mxGeometry height="42" width="166" x="328" y="318" as="geometry" />
+        </mxCell>
+        <mxCell id="photos" parent="1" style="swimlane;html=1;horizontal=1;rounded=0;collapsible=0;recursiveResize=0;startSize=48;fillColor=#215B62;swimlaneFillColor=#FFFFFF;strokeColor=#C8D5E3;swimlaneLine=0;" value="" vertex="1">
+          <mxGeometry height="272" width="506" x="1316" y="319" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-name" parent="photos" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontColor=#FFFFFF;fontStyle=1;" value="photos" vertex="1">
+          <mxGeometry height="48" width="210" x="14" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-caption" parent="photos" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=right;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#E3EEF8;fontStyle=0;" value="Фотографии" vertex="1">
+          <mxGeometry height="48" width="242" x="250" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-columns" parent="photos" style="fillColor=#EDF3F9;strokeColor=none;connectable=0;" value="" vertex="1">
+          <mxGeometry height="28" width="504" x="1" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-column-field" parent="photos" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#4D6279;fontStyle=1;" value="Поле" vertex="1">
+          <mxGeometry height="28" width="127" x="14" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-column-type" parent="photos" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#4D6279;fontStyle=1;" value="Тип PostgreSQL" vertex="1">
+          <mxGeometry height="28" width="102" x="144" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-column-key" parent="photos" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#4D6279;fontStyle=1;" value="Ключ / NULL" vertex="1">
+          <mxGeometry height="28" width="68" x="247" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-column-meaning" parent="photos" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=11;fontColor=#4D6279;fontStyle=1;" value="Что хранит" vertex="1">
+          <mxGeometry height="28" width="164" x="328" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-id-field" parent="photos" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=1;" value="id" vertex="1">
+          <mxGeometry height="29" width="130" x="14" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-id-type" parent="photos" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="bigint" vertex="1">
+          <mxGeometry height="29" width="102" x="144" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-id-keys" parent="photos" style="rounded=1;absoluteArcSize=1;arcSize=7;strokeColor=none;html=1;fillColor=#E4EDF7;fontColor=#254B70;fontStyle=1;fontFamily=Arial;fontSize=10;spacing=0;align=center;verticalAlign=middle;connectable=0;resizable=0;" value="PK" vertex="1">
+          <mxGeometry height="18" width="68" x="247" y="81.5" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-booking_id-stripe" parent="photos" style="fillColor=#F7F9FC;strokeColor=none;connectable=0;" value="" vertex="1">
+          <mxGeometry height="29" width="504" x="1" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-booking_id-field" parent="photos" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="booking_id" vertex="1">
+          <mxGeometry height="29" width="130" x="14" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-booking_id-type" parent="photos" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="bigint" vertex="1">
+          <mxGeometry height="29" width="102" x="144" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-booking_id-keys" parent="photos" style="rounded=1;absoluteArcSize=1;arcSize=7;strokeColor=none;html=1;fillColor=#E4EDF7;fontColor=#254B70;fontStyle=1;fontFamily=Arial;fontSize=10;spacing=0;align=center;verticalAlign=middle;connectable=0;resizable=0;" value="FK · NULL" vertex="1">
+          <mxGeometry height="18" width="68" x="247" y="110.5" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-booking_id-meaning" parent="photos" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="Бронь для снимка BEFORE" vertex="1">
+          <mxGeometry height="29" width="166" x="328" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-trip_id-field" parent="photos" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="trip_id" vertex="1">
+          <mxGeometry height="29" width="130" x="14" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-trip_id-type" parent="photos" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="bigint" vertex="1">
+          <mxGeometry height="29" width="102" x="144" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-trip_id-keys" parent="photos" style="rounded=1;absoluteArcSize=1;arcSize=7;strokeColor=none;html=1;fillColor=#E4EDF7;fontColor=#254B70;fontStyle=1;fontFamily=Arial;fontSize=10;spacing=0;align=center;verticalAlign=middle;connectable=0;resizable=0;" value="FK · NULL" vertex="1">
+          <mxGeometry height="18" width="68" x="247" y="139.5" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-trip_id-meaning" parent="photos" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="Поездка для снимка AFTER" vertex="1">
+          <mxGeometry height="29" width="166" x="328" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-kind-stripe" parent="photos" style="fillColor=#F7F9FC;strokeColor=none;connectable=0;" value="" vertex="1">
+          <mxGeometry height="51" width="504" x="1" y="163" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-kind-field" parent="photos" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="kind" vertex="1">
+          <mxGeometry height="51" width="130" x="14" y="163" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-kind-type" parent="photos" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="text" vertex="1">
+          <mxGeometry height="51" width="102" x="144" y="163" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-kind-meaning" parent="photos" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="&lt;b&gt;BEFORE&lt;/b&gt; — до старта&lt;br&gt;&lt;b&gt;AFTER&lt;/b&gt; — перед завершением" vertex="1">
+          <mxGeometry height="51" width="166" x="328" y="163" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-storage_key-field" parent="photos" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="storage_key" vertex="1">
+          <mxGeometry height="29" width="130" x="14" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-storage_key-type" parent="photos" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="text" vertex="1">
+          <mxGeometry height="29" width="102" x="144" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-storage_key-keys" parent="photos" style="rounded=1;absoluteArcSize=1;arcSize=7;strokeColor=none;html=1;fillColor=#E4EDF7;fontColor=#254B70;fontStyle=1;fontFamily=Arial;fontSize=10;spacing=0;align=center;verticalAlign=middle;connectable=0;resizable=0;" value="UQ" vertex="1">
+          <mxGeometry height="18" width="68" x="247" y="219.5" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-storage_key-meaning" parent="photos" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="Имя файла в закрытой папке" vertex="1">
+          <mxGeometry height="29" width="166" x="328" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-uploaded_at-stripe" parent="photos" style="fillColor=#F7F9FC;strokeColor=none;connectable=0;" value="" vertex="1">
+          <mxGeometry height="29" width="504" x="1" y="243" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-uploaded_at-field" parent="photos" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#14253A;fontStyle=0;" value="uploaded_at" vertex="1">
+          <mxGeometry height="29" width="130" x="14" y="243" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-uploaded_at-type" parent="photos" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=13;fontColor=#4D6279;fontStyle=0;" value="timestamptz" vertex="1">
+          <mxGeometry height="29" width="102" x="144" y="243" as="geometry" />
+        </mxCell>
+        <mxCell id="photos-uploaded_at-meaning" parent="photos" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#4D6279;fontStyle=0;" value="Время загрузки" vertex="1">
+          <mxGeometry height="29" width="166" x="328" y="243" as="geometry" />
+        </mxCell>
+        <mxCell id="availability" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#C8D5E3;html=1;" vertex="1" parent="1">
+          <mxGeometry x="48" y="852" width="506" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="availability-title" value="Когда машина свободна" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#234465;fontStyle=1;" vertex="1" parent="availability">
+          <mxGeometry x="14" y="10" width="478" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="availability-body" value="&lt;div style=&quot;line-height: 1.5;&quot;&gt;Забронировать можно исправную машину, свободную от брони&lt;br&gt;и аренды. У пользователя может быть одна действующая бронь&lt;br&gt;или поездка. При временном запирании машины аренда&lt;br&gt;и оплата продолжаются.&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=top;fontFamily=Arial;fontSize=13;fontColor=#4D6279;fontStyle=0;" vertex="1" parent="availability">
+          <mxGeometry x="14" y="40" width="478" height="91" as="geometry" />
+        </mxCell>
+        <mxCell id="handover" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#C8D5E3;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1316" y="753" width="506" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="handover-title" value="От брони до поездки" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#215B62;fontStyle=1;" vertex="1" parent="handover">
+          <mxGeometry x="14" y="10" width="478" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="handover-body" value="&lt;div style=&quot;line-height: 1.5;&quot;&gt;Бронь даёт 10 минут, чтобы начать аренду. Для старта нужно&lt;br&gt;открыть машину и загрузить фото. Для завершения нужно&lt;br&gt;припарковаться в разрешённой зоне и загрузить ещё одно фото.&lt;br&gt;После завершения машина снова доступна для бронирования.&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;spacing=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=top;fontFamily=Arial;fontSize=13;fontColor=#4D6279;fontStyle=0;" vertex="1" parent="handover">
+          <mxGeometry x="14" y="40" width="478" height="91" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

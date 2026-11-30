@@ -1,0 +1,2 @@
+-- Исходный DDL находится в миграциях Flyway.
+-- Начальная схема: ../../backend/src/main/resources/db/migration/V1__initial_schema.sql

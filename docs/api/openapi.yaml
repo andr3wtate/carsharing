@@ -1,0 +1,1199 @@
+openapi: 3.1.0
+info:
+  title: API каршеринга
+  version: 0.6.0
+  description: |
+    Регистрация, серверная сессия, каталог, бронирование, поездки, история и восстановление текущего состояния.
+    Перед первым POST получите CSRF-токен через GET /api/auth/csrf и сохраните
+    cookie JSESSIONID. Передавайте cookie вместе с токеном в указанном заголовке.
+    После входа сервер меняет ID сессии и токен. Получите новый токен перед следующим POST.
+servers:
+  - url: http://127.0.0.1:8080
+security:
+  - SessionCookie: []
+paths:
+  /api/auth/csrf:
+    get:
+      operationId: getCsrfToken
+      summary: Получить CSRF-токен для текущей сессии
+      security: []
+      responses:
+        '200':
+          description: Имя заголовка и токен. При необходимости создаётся анонимная сессия.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CsrfToken'
+  /api/auth/register:
+    post:
+      operationId: register
+      summary: Зарегистрировать пользователя
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Registration'
+      responses:
+        '201':
+          description: Пользователь создан. Для входа вызовите POST /api/auth/login.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '403':
+          $ref: '#/components/responses/InvalidCsrfToken'
+        '409':
+          description: Email уже занят (EMAIL_ALREADY_REGISTERED).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+  /api/auth/login:
+    post:
+      operationId: login
+      summary: Войти по email и паролю
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+      responses:
+        '200':
+          description: Сессия установлена. Перед следующим POST получите новый CSRF-токен.
+          headers:
+            Set-Cookie:
+              description: Идентификатор сессии JSESSIONID с атрибутами HttpOnly и SameSite=Lax.
+              schema:
+                type: string
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          description: Неверный email или пароль (INVALID_CREDENTIALS).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          $ref: '#/components/responses/InvalidCsrfToken'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+  /api/auth/logout:
+    post:
+      operationId: logout
+      summary: Завершить текущую сессию
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+      responses:
+        '204':
+          description: Серверная сессия завершена, cookie удаляется.
+          headers:
+            Set-Cookie:
+              description: Cookie JSESSIONID с нулевым сроком действия.
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/AuthRequired'
+        '403':
+          $ref: '#/components/responses/InvalidCsrfToken'
+  /api/me:
+    get:
+      operationId: getProfile
+      summary: Получить профиль текущего пользователя
+      responses:
+        '200':
+          description: Профиль пользователя.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+        '401':
+          $ref: '#/components/responses/AuthRequired'
+  /api/me/current-rental:
+    get:
+      operationId: getCurrentRental
+      summary: Восстановить свою текущую бронь или поездку без знания ID
+      description: |
+        Возвращает текущий ID и ID машины либо NONE. Бронь с достигнутым дедлайном
+        исключается из ответа сразу. Детали читаются по ID через REST.
+      responses:
+        '200':
+          description: Действующая бронь, активная поездка или отсутствие текущей аренды.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/CurrentBooking'
+                  - $ref: '#/components/schemas/CurrentTrip'
+                  - $ref: '#/components/schemas/NoCurrentRental'
+                discriminator:
+                  propertyName: type
+                  mapping:
+                    BOOKING: '#/components/schemas/CurrentBooking'
+                    TRIP: '#/components/schemas/CurrentTrip'
+                    NONE: '#/components/schemas/NoCurrentRental'
+        '401':
+          $ref: '#/components/responses/AuthRequired'
+  /api/cars:
+    get:
+      operationId: listAvailableCars
+      summary: Получить доступные автомобили
+      description: Все переданные фильтры применяются одновременно. При отсутствии совпадений возвращается пустой массив.
+      parameters:
+        - name: brand
+          in: query
+          description: Полное название марки. Регистр и внешние пробелы игнорируются.
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+          example: Toyota
+        - name: model
+          in: query
+          description: Полное название модели. Регистр и внешние пробелы игнорируются.
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+          example: Camry
+        - name: maxPricePerMinute
+          in: query
+          description: Включительная верхняя граница цены минуты в рублях. До двух знаков после точки.
+          schema:
+            type: number
+            minimum: 0
+            maximum: 99999999.99
+          example: 12
+      responses:
+        '200':
+          description: Список доступных автомобилей.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Car'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/AuthRequired'
+  /api/cars/{carId}:
+    get:
+      operationId: getCar
+      summary: Получить карточку автомобиля и его доступность
+      parameters:
+        - name: carId
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id'
+      responses:
+        '200':
+          description: Карточка автомобиля.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Car'
+                  - type: object
+                    required: [availability]
+                    properties:
+                      availability:
+                        type: string
+                        enum: [AVAILABLE, RESERVED, RENTED, UNAVAILABLE]
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/AuthRequired'
+        '404':
+          description: Автомобиль не найден (CAR_NOT_FOUND).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+  /api/bookings:
+    post:
+      operationId: createBooking
+      summary: Забронировать автомобиль
+      description: При повторе запроса для своей действующей брони сохраняются её ID и срок.
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [carId]
+              properties:
+                carId:
+                  $ref: '#/components/schemas/Id'
+      responses:
+        '201':
+          description: Создана бесплатная бронь. Срок по умолчанию 10 минут.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookingReceipt'
+        '200':
+          description: Возвращена существующая действующая бронь.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookingReceipt'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/AuthRequired'
+        '403':
+          $ref: '#/components/responses/InvalidCsrfToken'
+        '404':
+          description: Автомобиль не найден (CAR_NOT_FOUND).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: Конфликт состояния (ACTIVE_TRIP, CAR_UNAVAILABLE, USER_ALREADY_BOOKED, CAR_ALREADY_BOOKED или BOOKING_CONFLICT).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+  /api/bookings/{bookingId}:
+    parameters:
+      - $ref: '#/components/parameters/BookingId'
+    get:
+      operationId: getBooking
+      summary: Получить состояние собственной брони
+      description: На дедлайне статус в ответе становится EXPIRED. Чтение не изменяет бронь или замок.
+      responses:
+        '200':
+          description: Статус, крайний срок старта и текущее время сервера.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookingView'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/AuthRequired'
+        '403':
+          description: Бронь принадлежит другому пользователю (ACCESS_DENIED).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          $ref: '#/components/responses/BookingNotFound'
+  /api/bookings/{bookingId}/cancel:
+    parameters:
+      - $ref: '#/components/parameters/BookingId'
+    post:
+      operationId: cancelBooking
+      summary: Отменить собственную бронь
+      description: Закрывает машину и освобождает бронь. Повтор возвращает её сохранённый итоговый статус.
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+      responses:
+        '200':
+          description: Бронь отменена или истекла.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status:
+                    type: string
+                    enum: [CANCELLED, EXPIRED]
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/AuthRequired'
+        '403':
+          description: Чужая бронь (ACCESS_DENIED) или неверный CSRF-токен (INVALID_CSRF_TOKEN).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          $ref: '#/components/responses/BookingNotFound'
+        '409':
+          description: По брони уже началась поездка (BOOKING_COMPLETED).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+  /api/bookings/{bookingId}/lock:
+    parameters:
+      - $ref: '#/components/parameters/BookingId'
+    put:
+      operationId: openBookedCar
+      summary: Открыть машину по собственной действующей брони
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OpenLock'
+      responses:
+        '200':
+          description: Машина открыта. Повторное открытие возвращает то же состояние.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OpenLock'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/AuthRequired'
+        '403':
+          $ref: '#/components/responses/BookingWriteForbidden'
+        '404':
+          $ref: '#/components/responses/BookingNotFound'
+        '409':
+          $ref: '#/components/responses/BookingPreparationConflict'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+  /api/bookings/{bookingId}/photos:
+    parameters:
+      - $ref: '#/components/parameters/BookingId'
+    post:
+      operationId: uploadBeforePhotos
+      summary: Загрузить приватные фотографии BEFORE
+      description: |
+        Нужна собственная действующая бронь и открытая машина.
+        Каждый файл должен быть JPEG или PNG объёмом до 10 485 760 байт.
+        Для фотографии сохраняется связь с бронью.
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+      requestBody:
+        $ref: '#/components/requestBodies/PhotoFiles'
+      responses:
+        '201':
+          $ref: '#/components/responses/PhotosUploaded'
+        '400':
+          $ref: '#/components/responses/InvalidPhotoRequest'
+        '401':
+          $ref: '#/components/responses/AuthRequired'
+        '403':
+          $ref: '#/components/responses/BookingWriteForbidden'
+        '404':
+          $ref: '#/components/responses/BookingNotFound'
+        '409':
+          $ref: '#/components/responses/BookingPreparationConflict'
+        '413':
+          $ref: '#/components/responses/PhotoTooLarge'
+        '415':
+          $ref: '#/components/responses/InvalidPhotoFormat'
+        '503':
+          $ref: '#/components/responses/PhotoStorageUnavailable'
+  /api/trips:
+    get:
+      operationId: listCompletedTrips
+      summary: Получить свои завершённые поездки
+      description: Порядок по времени начала от новых к старым. При одинаковом времени сначала идёт больший ID.
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [COMPLETED]
+            default: COMPLETED
+        - name: page
+          in: query
+          description: Номер страницы с нуля.
+          schema:
+            type: integer
+            format: int32
+            minimum: 0
+            default: 0
+        - name: size
+          in: query
+          description: Максимальное количество поездок на странице.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Страница истории. При отсутствии поездок возвращается пустой массив.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CompletedTrip'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/AuthRequired'
+    post:
+      operationId: startTrip
+      summary: Начать поездку по собственной брони
+      description: |
+        Действующая бронь, открытый замок и хотя бы одно фото BEFORE обязательны.
+        Начало и тариф фиксируются одновременно с переходом брони в COMPLETED.
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [bookingId]
+              properties:
+                bookingId:
+                  $ref: '#/components/schemas/Id'
+      responses:
+        '201':
+          description: Создана активная поездка.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [tripId, startedAt, pricePerMinute]
+                properties:
+                  tripId:
+                    $ref: '#/components/schemas/Id'
+                  startedAt:
+                    type: string
+                    format: date-time
+                  pricePerMinute:
+                    type: number
+                    exclusiveMinimum: 0
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/AuthRequired'
+        '403':
+          $ref: '#/components/responses/BookingWriteForbidden'
+        '404':
+          $ref: '#/components/responses/BookingNotFound'
+        '409':
+          $ref: '#/components/responses/BookingPreparationConflict'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+  /api/trips/{tripId}:
+    parameters:
+      - $ref: '#/components/parameters/TripId'
+    get:
+      operationId: getTrip
+      summary: Получить свою поездку
+      description: Активная поездка содержит текущую стоимость, завершённая — сохранённый итог и конечные координаты.
+      responses:
+        '200':
+          description: Текущие сведения или сохранённые детали завершённой поездки.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/ActiveTrip'
+                  - $ref: '#/components/schemas/CompletedTrip'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/AuthRequired'
+        '403':
+          description: Поездка принадлежит другому пользователю (ACCESS_DENIED).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          $ref: '#/components/responses/TripNotFound'
+        '500':
+          description: Серверное время чтения предшествует началу поездки (INVALID_TRIP_TIME).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+  /api/trips/{tripId}/lock:
+    parameters:
+      - $ref: '#/components/parameters/TripId'
+    put:
+      operationId: changeTripLock
+      summary: Установить состояние замка во время поездки
+      description: true запирает машину, false открывает. Повтор запроса сохраняет то же состояние.
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TripLock'
+      responses:
+        '200':
+          description: Состояние замка.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TripLock'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/AuthRequired'
+        '403':
+          $ref: '#/components/responses/TripWriteForbidden'
+        '404':
+          $ref: '#/components/responses/TripNotFound'
+        '409':
+          description: Поездка завершена (TRIP_NOT_ACTIVE) или автомобиль технически недоступен (CAR_UNAVAILABLE).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+  /api/trips/{tripId}/location:
+    parameters:
+      - $ref: '#/components/parameters/TripId'
+    put:
+      operationId: changeTripLocation
+      summary: Задать тестовые координаты автомобиля
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Coordinates'
+      responses:
+        '200':
+          description: Координаты, сохранённые в PostgreSQL с точностью до шести знаков после точки.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Coordinates'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/AuthRequired'
+        '403':
+          $ref: '#/components/responses/TripWriteForbidden'
+        '404':
+          $ref: '#/components/responses/TripNotFound'
+        '409':
+          $ref: '#/components/responses/TripNotActive'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+  /api/trips/{tripId}/photos:
+    parameters:
+      - $ref: '#/components/parameters/TripId'
+    get:
+      operationId: listTripPhotos
+      summary: Получить список фотографий BEFORE и AFTER своей поездки
+      responses:
+        '200':
+          description: Метаданные фотографий. BEFORE идут перед AFTER, затем по времени загрузки и ID.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TripPhoto'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/AuthRequired'
+        '403':
+          description: Поездка принадлежит другому пользователю (ACCESS_DENIED).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          $ref: '#/components/responses/TripNotFound'
+    post:
+      operationId: uploadAfterPhotos
+      summary: Загрузить приватные фотографии AFTER собственной активной поездки
+      description: Каждый файл должен быть JPEG или PNG объёмом до 10 485 760 байт. Снимки привязываются к поездке.
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+      requestBody:
+        $ref: '#/components/requestBodies/PhotoFiles'
+      responses:
+        '201':
+          $ref: '#/components/responses/PhotosUploaded'
+        '400':
+          $ref: '#/components/responses/InvalidPhotoRequest'
+        '401':
+          $ref: '#/components/responses/AuthRequired'
+        '403':
+          $ref: '#/components/responses/TripWriteForbidden'
+        '404':
+          $ref: '#/components/responses/TripNotFound'
+        '409':
+          $ref: '#/components/responses/TripNotActive'
+        '413':
+          $ref: '#/components/responses/PhotoTooLarge'
+        '415':
+          $ref: '#/components/responses/InvalidPhotoFormat'
+        '503':
+          $ref: '#/components/responses/PhotoStorageUnavailable'
+  /api/trips/{tripId}/complete:
+    parameters:
+      - $ref: '#/components/parameters/TripId'
+    post:
+      operationId: completeTrip
+      summary: Завершить собственную поездку
+      description: |
+        Для завершения нужны координаты внутри разрешённой зоны с включёнными границами
+        и хотя бы одно фото AFTER. Сохранённый результат возвращается и при повторе запроса.
+      parameters:
+        - $ref: '#/components/parameters/CsrfHeader'
+      responses:
+        '200':
+          description: Сохранённое время окончания и итоговая стоимость.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TripCompletion'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/AuthRequired'
+        '403':
+          $ref: '#/components/responses/TripWriteForbidden'
+        '404':
+          $ref: '#/components/responses/TripNotFound'
+        '409':
+          description: Автомобиль вне зоны (OUTSIDE_COMPLETION_ZONE) или требуется фото AFTER (AFTER_PHOTO_REQUIRED).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '503':
+          description: Не удалось закрыть машину (CAR_LOCK_FAILED). Поездка остаётся активной.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+  /api/photos/{photoId}/content:
+    get:
+      operationId: getPhotoContent
+      summary: Получить содержимое собственной фотографии
+      parameters:
+        - name: photoId
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id'
+      responses:
+        '200':
+          description: Байты фотографии. Кэширование запрещено.
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                const: no-store
+          content:
+            image/jpeg:
+              schema:
+                type: string
+                format: binary
+            image/png:
+              schema:
+                type: string
+                format: binary
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/AuthRequired'
+        '403':
+          description: Фотография принадлежит другому пользователю (ACCESS_DENIED).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: Фотография или её файл не найдены (PHOTO_NOT_FOUND, PHOTO_CONTENT_NOT_FOUND).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '503':
+          $ref: '#/components/responses/PhotoStorageUnavailable'
+  /ws:
+    get:
+      operationId: connectNotifications
+      summary: Открыть WebSocket для уведомлений STOMP 1.2
+      description: |
+        HTTP Upgrade требует действующую cookie JSESSIONID. Для браузера используется
+        тот же origin. В кадре STOMP CONNECT передайте токен из GET /api/auth/csrf
+        в заголовке X-CSRF-TOKEN. После подключения подпишитесь на нужные назначения.
+        События доставляются подключённым клиентам только после фиксации транзакции.
+        После переподключения запросите GET /api/me/current-rental и GET /api/cars.
+      x-websocket:
+        subprotocol: v12.stomp
+        subscribe:
+          /topic/cars:
+            $ref: '#/components/schemas/CarAvailabilityEvent'
+          /user/queue/bookings:
+            $ref: '#/components/schemas/BookingExpiryEvent'
+      responses:
+        '101':
+          description: Соединение переключено на WebSocket. Далее используются кадры STOMP.
+        '400':
+          description: Некорректный запрос HTTP Upgrade.
+        '401':
+          $ref: '#/components/responses/AuthRequired'
+        '403':
+          description: Запрещённый origin.
+components:
+  securitySchemes:
+    SessionCookie:
+      type: apiKey
+      in: cookie
+      name: JSESSIONID
+  parameters:
+    TripId:
+      name: tripId
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/Id'
+    BookingId:
+      name: bookingId
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/Id'
+    CsrfHeader:
+      name: X-CSRF-TOKEN
+      in: header
+      required: true
+      description: Токен из GET /api/auth/csrf. Отправляется с cookie той же сессии.
+      schema:
+        type: string
+  requestBodies:
+    PhotoFiles:
+      required: true
+      content:
+        multipart/form-data:
+          schema:
+            type: object
+            required: [files]
+            properties:
+              files:
+                type: array
+                minItems: 1
+                items:
+                  type: string
+                  format: binary
+  responses:
+    TripNotFound:
+      description: Поездка не найдена (TRIP_NOT_FOUND).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    TripNotActive:
+      description: Поездка уже завершена (TRIP_NOT_ACTIVE).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    TripWriteForbidden:
+      description: Чужая поездка (ACCESS_DENIED) или неверный CSRF-токен (INVALID_CSRF_TOKEN).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    PhotosUploaded:
+      description: Фотографии сохранены и привязаны к ресурсу.
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              type: object
+              required: [photoId]
+              properties:
+                photoId:
+                  $ref: '#/components/schemas/Id'
+    InvalidPhotoRequest:
+      description: Некорректный multipart-запрос, пустой файл или отсутствие файлов (INVALID_REQUEST, EMPTY_PHOTO, PHOTOS_REQUIRED).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    PhotoTooLarge:
+      description: Один из файлов больше 10 МБ (PHOTO_TOO_LARGE).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    InvalidPhotoFormat:
+      description: Неподдерживаемый тип запроса или некорректный JPEG/PNG (UNSUPPORTED_MEDIA_TYPE, INVALID_PHOTO).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    PhotoStorageUnavailable:
+      description: Хранилище фотографий временно недоступно (PHOTO_STORAGE_UNAVAILABLE).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    BookingWriteForbidden:
+      description: Чужая бронь (ACCESS_DENIED) или неверный CSRF-токен (INVALID_CSRF_TOKEN).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    BookingPreparationConflict:
+      description: Конфликт состояния (BOOKING_EXPIRED, BOOKING_NOT_ACTIVE, BOOKING_COMPLETED, CAR_UNAVAILABLE, CAR_LOCKED, BEFORE_PHOTO_REQUIRED или ACTIVE_TRIP в зависимости от операции).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    BookingNotFound:
+      description: Бронь не найдена (BOOKING_NOT_FOUND).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    UnsupportedMediaType:
+      description: Запрос должен иметь тип application/json (UNSUPPORTED_MEDIA_TYPE).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    InvalidRequest:
+      description: Некорректные параметры или тело запроса (INVALID_REQUEST).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    InvalidCsrfToken:
+      description: CSRF-токен отсутствует, устарел или относится к другой сессии (INVALID_CSRF_TOKEN).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    AuthRequired:
+      description: Требуется действующая сессия (AUTH_REQUIRED).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+  schemas:
+    CurrentBooking:
+      type: object
+      required: [type, bookingId, carId, expiresAt, serverTime]
+      properties:
+        type:
+          const: BOOKING
+        bookingId:
+          $ref: '#/components/schemas/Id'
+        carId:
+          $ref: '#/components/schemas/Id'
+        expiresAt:
+          type: string
+          format: date-time
+        serverTime:
+          type: string
+          format: date-time
+    CurrentTrip:
+      type: object
+      required: [type, tripId, carId, serverTime]
+      properties:
+        type:
+          const: TRIP
+        tripId:
+          $ref: '#/components/schemas/Id'
+        carId:
+          $ref: '#/components/schemas/Id'
+        serverTime:
+          type: string
+          format: date-time
+    NoCurrentRental:
+      type: object
+      required: [type, serverTime]
+      properties:
+        type:
+          const: NONE
+        serverTime:
+          type: string
+          format: date-time
+    CarAvailabilityEvent:
+      type: object
+      required: [type, payload]
+      properties:
+        type:
+          const: car.availability.changed
+        payload:
+          type: object
+          required: [carId, availability]
+          properties:
+            carId:
+              $ref: '#/components/schemas/Id'
+            availability:
+              type: string
+              enum: [AVAILABLE, RESERVED, RENTED, UNAVAILABLE]
+    BookingExpiryEvent:
+      type: object
+      required: [type, payload]
+      properties:
+        type:
+          const: booking.expired
+        payload:
+          type: object
+          required: [bookingId, expiredAt]
+          properties:
+            bookingId:
+              $ref: '#/components/schemas/Id'
+            expiredAt:
+              description: Сохранённый дедлайн брони.
+              type: string
+              format: date-time
+    TripCompletion:
+      type: object
+      required: [tripId, finishedAt, totalCost]
+      properties:
+        tripId:
+          $ref: '#/components/schemas/Id'
+        finishedAt:
+          type: string
+          format: date-time
+        totalCost:
+          type: number
+          exclusiveMinimum: 0
+    CompletedTrip:
+      allOf:
+        - $ref: '#/components/schemas/TripCompletion'
+        - type: object
+          required: [car, startedAt, durationSeconds, pricePerMinute, endLatitude, endLongitude]
+          properties:
+            car:
+              $ref: '#/components/schemas/TripCar'
+            startedAt:
+              type: string
+              format: date-time
+            durationSeconds:
+              type: number
+              minimum: 0
+            pricePerMinute:
+              type: number
+              exclusiveMinimum: 0
+            endLatitude:
+              type: number
+              minimum: -90
+              maximum: 90
+            endLongitude:
+              type: number
+              minimum: -180
+              maximum: 180
+    TripPhoto:
+      type: object
+      required: [photoId, kind, uploadedAt]
+      properties:
+        photoId:
+          $ref: '#/components/schemas/Id'
+        kind:
+          type: string
+          enum: [BEFORE, AFTER]
+        uploadedAt:
+          type: string
+          format: date-time
+    TripCar:
+      type: object
+      required: [id, brand, model, carNumber]
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        brand:
+          type: string
+        model:
+          type: string
+        carNumber:
+          type: string
+    ActiveTrip:
+      type: object
+      required: [tripId, car, startedAt, durationSeconds, pricePerMinute, currentCost, locked]
+      properties:
+        tripId:
+          $ref: '#/components/schemas/Id'
+        car:
+          allOf:
+            - $ref: '#/components/schemas/Coordinates'
+            - $ref: '#/components/schemas/TripCar'
+        startedAt:
+          type: string
+          format: date-time
+        durationSeconds:
+          description: Прошедшее время в секундах с учётом дробной части.
+          type: number
+          minimum: 0
+        pricePerMinute:
+          type: number
+          exclusiveMinimum: 0
+        currentCost:
+          description: Минимум одна минута, неполная минута округляется вверх.
+          type: number
+          exclusiveMinimum: 0
+        locked:
+          type: boolean
+    TripLock:
+      type: object
+      required: [locked]
+      properties:
+        locked:
+          type: boolean
+    Coordinates:
+      type: object
+      required: [latitude, longitude]
+      properties:
+        latitude:
+          type: number
+          minimum: -90
+          maximum: 90
+        longitude:
+          type: number
+          minimum: -180
+          maximum: 180
+    OpenLock:
+      type: object
+      required: [locked]
+      properties:
+        locked:
+          type: boolean
+          const: false
+    BookingReceipt:
+      type: object
+      required: [bookingId, expiresAt, serverTime]
+      properties:
+        bookingId:
+          $ref: '#/components/schemas/Id'
+        expiresAt:
+          type: string
+          format: date-time
+        serverTime:
+          type: string
+          format: date-time
+    BookingView:
+      type: object
+      required: [status, expiresAt, serverTime]
+      properties:
+        status:
+          type: string
+          enum: [ACTIVE, CANCELLED, EXPIRED, COMPLETED]
+        expiresAt:
+          type: string
+          format: date-time
+        serverTime:
+          type: string
+          format: date-time
+    Id:
+      type: integer
+      format: int64
+      minimum: 1
+    Email:
+      type: string
+      format: email
+      maxLength: 254
+      description: Приводится к нижнему регистру после удаления внешних пробелов.
+    Registration:
+      type: object
+      required: [name, email, password]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 50
+        email:
+          $ref: '#/components/schemas/Email'
+        password:
+          type: string
+          minLength: 8
+          maxLength: 128
+          writeOnly: true
+    Login:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          $ref: '#/components/schemas/Email'
+        password:
+          type: string
+          minLength: 1
+          maxLength: 128
+          writeOnly: true
+    CsrfToken:
+      type: object
+      required: [headerName, token]
+      properties:
+        headerName:
+          type: string
+          example: X-CSRF-TOKEN
+        token:
+          type: string
+    UserProfile:
+      type: object
+      required: [id, name, email]
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+    Car:
+      type: object
+      required: [id, brand, model, carNumber, fuelLevel, pricePerMinute, latitude, longitude]
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        brand:
+          type: string
+        model:
+          type: string
+        carNumber:
+          type: string
+        fuelLevel:
+          type: integer
+          minimum: 0
+          maximum: 100
+        pricePerMinute:
+          type: number
+          exclusiveMinimum: 0
+        latitude:
+          type: number
+          minimum: -90
+          maximum: 90
+        longitude:
+          type: number
+          minimum: -180
+          maximum: 180
+    ApiError:
+      type: object
+      required: [status, code, message]
+      properties:
+        status:
+          type: integer
+          format: int32
+        code:
+          type: string
+        message:
+          type: string

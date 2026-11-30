@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: carsharing
+  datasource:
+    url: ${CARSHARING_DB_URL:jdbc:postgresql://127.0.0.1:${CARSHARING_DB_PORT:5432}/carsharing}
+    username: ${CARSHARING_DB_USER:carsharing}
+    password: ${CARSHARING_DB_PASSWORD:}
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: -1
+      resolve-lazily: true
+
+server:
+  address: ${CARSHARING_BIND_ADDRESS:127.0.0.1}
+  port: ${CARSHARING_HTTP_PORT:8080}
+  servlet:
+    session:
+      tracking-modes: cookie
+      cookie:
+        http-only: true
+        same-site: lax
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+carsharing:
+  completion-zone:
+    min-latitude: ${CARSHARING_ZONE_MIN_LATITUDE:59.85}
+    max-latitude: ${CARSHARING_ZONE_MAX_LATITUDE:60.05}
+    min-longitude: ${CARSHARING_ZONE_MIN_LONGITUDE:30.15}
+    max-longitude: ${CARSHARING_ZONE_MAX_LONGITUDE:30.55}
+  photos:
+    directory: ${CARSHARING_PHOTO_DIRECTORY:./data/photos}
+  booking:
+    duration: ${CARSHARING_BOOKING_DURATION:10m}
+    expiry-interval: ${CARSHARING_BOOKING_EXPIRY_INTERVAL:1s}
